@@ -15,11 +15,7 @@ export const activityList = [
     subtitle: '精选全球最新鲜的海产，由顶级厨师团队精心烹制，所有海鲜菜品八折优惠！',
     image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800&h=600',
   },
-  {
-    title: '海上音乐会：星空下的浪漫之夜',
-    subtitle: '每周五晚举办海上音乐会，邀请知名音乐家现场演奏，在星空下享受音乐盛宴！',
-    image: 'https://images.unsplash.com/photo-1514525253164-ff4446717706?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800&h=600',
-  },
+  
   {
     title: '豪华海景套房限时特惠',
     subtitle: '100平米豪华海景套房，独立阳台尽享无敌海景，现在预订享受超值优惠！',

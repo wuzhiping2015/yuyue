@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧渔业小程序 - 优化后设计预览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .bg-section {
+            height: 300px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200&h=800') center/cover;
+        }
+        
+        .notice-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: rgba(0, 41, 92, 0.8);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+        }
+        
+        .menu-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            margin: -90px 20px 0;
+            padding: 40px 30px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .menu-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+        
+        .icon-container {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            padding: 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .icon-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.3), transparent);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .menu-item:hover .icon-container::before {
+            opacity: 1;
+        }
+        
+        .menu-item:hover .icon-container {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));
+        }
+        
+        .menu-text {
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 20px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .theme-0 .icon-container { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .theme-1 .icon-container { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .theme-2 .icon-container { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .theme-3 .icon-container { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .theme-4 .icon-container { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        
+        .activity-section {
+            padding: 60px 30px 0;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
+            margin-bottom: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 24px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .card-subtitle {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .more-btn {
+            width: 100%;
+            height: 48px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 24px;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 30px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(79, 172, 254, 0.4);
+        }
+        
+        .more-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .more-btn:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 背景区域 -->
+        <div class="bg-section">
+            <div class="bg-image"></div>
+            <div class="notice-bar">
+                📢 欢迎来到智慧渔业小程序，享受海洋的馈赠！
+            </div>
+        </div>
+        
+        <!-- 菜单卡片 -->
+        <div class="menu-card">
+            <div class="menu-grid">
+                <div class="menu-item theme-0">
+                    <div class="icon-container">
+                        <div class="icon" style="background: url('https://images.unsplash.com/photo-1549989476-69a92fa57c36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=128&h=128') center/cover;"></div>
+                    </div>
+                    <div class="menu-text">订票</div>
+                </div>
+                
+                <div class="menu-item theme-1">
+                    <div class="icon-container">
+                        <div class="icon" style="background: url('https://images.unsplash.com/photo-1551918120-9739cb430c6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=128&h=128') center/cover;"></div>
+                    </div>
+                    <div class="menu-text">订房</div>
+                </div>
+                
+                <div class="menu-item theme-2">
+                    <div class="icon-container">
+                        <div class="icon" style="background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=128&h=128') center/cover;"></div>
+                    </div>
+                    <div class="menu-text">菜单</div>
+                </div>
+                
+                <div class="menu-item theme-3">
+                    <div class="icon-container">
+                        <div class="icon" style="background: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=128&h=128') center/cover;"></div>
+                    </div>
+                    <div class="menu-text">渔货</div>
+                </div>
+                
+                <div class="menu-item theme-4">
+                    <div class="icon-container">
+                        <div class="icon" style="background: url('https://images.unsplash.com/photo-1525385133512-2f3bdd039054?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=128&h=128') center/cover;"></div>
+                    </div>
+                    <div class="menu-text">饮品</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 活动区域 -->
+        <div class="activity-section">
+            <div class="section-title">最新活动</div>
+            <div class="section-subtitle">想你所想，每一次购买都物超所值</div>
+            
+            <div class="activity-card">
+                <div class="card-image" style="background: url('https://images.unsplash.com/photo-1549989476-69a92fa57c36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800&h=600') center/cover;"></div>
+                <div class="card-content">
+                    <div class="card-title">宏东号首航庆典，豪华体验等你来！</div>
+                    <div class="card-subtitle">宏东号豪华游轮首航庆典盛大开启，预订船票享受八折优惠！</div>
+                </div>
+            </div>
+            
+            <div class="activity-card">
+                <div class="card-image" style="background: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800&h=600') center/cover;"></div>
+                <div class="card-content">
+                    <div class="card-title">夏日海鲜美食节，品尝最新鲜的海洋馈赠！</div>
+                    <div class="card-subtitle">精选全球最新鲜的海产，由顶级厨师团队精心烹制，所有海鲜菜品八折优惠！</div>
+                </div>
+            </div>
+            
+            <button class="more-btn">查看更多</button>
+        </div>
+    </div>
+    
+    <script>
+        // 添加交互效果
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.05)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        document.querySelectorAll('.activity-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

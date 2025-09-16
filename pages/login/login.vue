@@ -1,7 +1,7 @@
 <template>
 	<view class="login-container">
 		<view class="login-img">
-			阿萨法手动阀
+			
 			<image src="@/static/images/login-icon.png" mode=""></image>
 		</view>
 		<view class="agree">
@@ -17,11 +17,11 @@
 			<!-- <button class="primary" open-type="getPhoneNumber" @getphonenumber="getPhone">使用手机号一键登录</button> -->
 			<u-button v-if="!checked.length" type="success" @click="handleLogin">
 				<u-icon name="weixin-fill" color="#FFFFFF" size="28"></u-icon>
-				使用手机号一键登录11
+				使用手机号一键登录
 			</u-button>
 			<u-button v-else type="success" open-type="getPhoneNumber" @getphonenumber="getPhone">
 				<u-icon name="weixin-fill" color="#FFFFFF" size="28"></u-icon>
-				使用手机号一键登录22
+				使用手机号一键登录
 			</u-button>
 		</view>
 
