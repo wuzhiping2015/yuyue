@@ -1,7 +1,7 @@
 <template>
 	<view class="fish-home-index">
 		<view class="bg-box">
-			<image src="@/static/images/new/home/home-bg.png" />
+			<image src="https://img.alicdn.com/imgextra/i3/6000000002819/O1CN01RJ2Vvn1TZwQn6nUJl_!!6000000002819-2-tps-750-1334.png" />
 			<view class="notic-box">
 				<u-notice-bar show-icon="true" @click.stop="noticeDefault($event)" :text="noticelist" direction="column"
 				  color="#FFFFFF" bgColor="#00295C">
@@ -21,15 +21,14 @@
 		<view class="activity-box">
 			<view class="title">最新活动</view>
 			<view class="tips">想你所想，每一次购买都物超所值</view>
-			<view class="swiper-box">
-				<!-- <u-swiper :list="newslist" showTitle :autoplay="false" circular></u-swiper> -->
-				<swiper class="swiper" circular :autoplay="true" :interval="4000" :duration="500">
-					<swiper-item class="item" v-for="(i, index) in newslist" :key="index">
-						<video v-if="i.videoPath" :src="i.videoPath" :controls="false" :show-center-play-btn="false" @click="JumpDefault(i)"></video>
-						<image v-else :src="i.imgPath" @click="JumpDefault(i)"></image>
-						<view class="text">{{ i.newsName }}</view>
-					</swiper-item>
-				</swiper>
+			<view class="activity-list">
+				<view class="activity-card" v-for="(activity, index) in activityList" :key="index">
+					<image class="card-image" :src="activity.image" mode="aspectFill"></image>
+					<view class="card-content">
+						<view class="card-title">{{ activity.title }}</view>
+						<view class="card-subtitle">{{ activity.subtitle }}</view>
+					</view>
+				</view>
 			</view>
 		</view>
 		<view class="btn" @click="handleTo('/pages_home/home/newslist')">查看更多</view>
@@ -40,13 +39,21 @@
 
 <script> 
 	import { fishcomment } from "../../static/js/comment.js";
-	
+	import { activityList } from "@/mock/home/activity.mock.js";
+
 	export default {
 		data() {
 			return {
 				name: "fishhome",
+				/** @type {Array<object>} - 最新活动列表 */
+				activityList: [],
 			};
 		},
+
+		onLoad() {
+			// 加载静态活动数据
+			this.activityList = activityList;
+		}, 
 		
 		mixins: [fishcomment],
 		

@@ -5,32 +5,32 @@ export const fishcomment = {
 		return {
 			menuList: [{
 					price: "订票",
-					thumb: require("../images/new/home/kind.png"),
+					thumb: "https://img.alicdn.com/imgextra/i1/6000000003760/O1CN01bfvLb01dGaK2qo0vB_!!6000000003760-2-tps-128-128.png",
 					url: "/pages_door/doorTicketIndex/index",
 				},
 				{
 					price: "订房",
-					thumb: require("../images/new/home/kind1.png"),
+					thumb: "https://img.alicdn.com/imgextra/i4/6000000001191/O1CN01Uahtj01HSb0qUAXDo_!!6000000001191-2-tps-128-128.png",
 					url: "/pages_room/roomTicketIndex/index",
 				},
 				{
 					price: "菜单",
-					thumb: require("../images/new/home/kind3.png"),
+					thumb: "https://img.alicdn.com/imgextra/i2/6000000007959/O1CN01t6xMEo2CPQ3m5Xkmi_!!6000000007959-2-tps-128-128.png",
 					url: "/pages_food/foodIndex/index",
 				},
 				{
 					price: "渔货",
-					thumb: require("../images/new/home/kind2.png"),
+					thumb: "https://img.alicdn.com/imgextra/i3/6000000001849/O1CN01YxmOCj1NYFI3WgF9Y_!!6000000001849-2-tps-128-128.png",
 					url: "/pages_shop/shopIndex/index",
 				},
 				{
 					price: "饮品",
-					thumb: require("../images/new/home/drink.png"),
+					thumb: "https://img.alicdn.com/imgextra/i1/6000000003905/O1CN01uUnHcI1gKxiT0E6KT_!!6000000003905-2-tps-128-128.png",
 					url: "/pages_drink/drink/index",
 				},
 				{
 					price: "兑换码",
-					thumb: require("../images/new/home/code.png"),
+					thumb: "https://img.alicdn.com/imgextra/i4/6000000002317/O1CN01IyAjBj1QlrWxf4lgI_!!6000000002317-2-tps-128-128.png",
 					url: "/pages/personal/exchange-code",
 				},
 			],
