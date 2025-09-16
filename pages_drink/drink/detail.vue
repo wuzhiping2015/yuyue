@@ -3,94 +3,56 @@
 		<u-popup :show="showRoomDetail" :round="12" mode="bottom" :closeOnClickOverlay="true"
 			@close="showRoomDetail = false;">
 
-			<view class="notice-popup">
-				<view class="title">
-					饮品详情
-					<image src="@/static/images/close.png" @click="showRoomDetail = false"></image>
+			<view class="container">
+				<!-- 弹窗头部 -->
+				<view class="header">
+					<text class="header-title">饮品详情</text>
+					<u-icon name="close" size="20" @click="showRoomDetail = false"></u-icon>
 				</view>
-				<view class="shopboxScroll">
-					<view class="shopDetailcom">
-						<view class="box_right2">
-							<view class="right_com">
-								<view class="item-box">
-									<view style="height:900rpx;overflow: scroll;">
-										<view class="list">
-											<view class="imagebox" @click.stop="handledetail(item)">
-												<image :src="item.pictureUrl"></image>
-											</view>
-											<view class="right_txt">
-												<text class="title"> {{item.drinkName}}</text>
-												<view class="box_txt">
-													{{item.remark || ''}}
-												</view>
-												<view class="money">
-													<view class="mon_txt">
-														<!-- <text>￥</text>
-														{{unitPrice.toFixed(2)}} -->
-													</view>
-													<!-- <view class="carbox" @click.stop="calculate('+',item)">
-														<view class="num">{{item.count}}</view> 加入购物车
-													</view> -->
-													<view class="computed">
-														<image src="@/static/images/cut-disabled-icon.png"
-															v-if="0===item.count">
-														</image>
-														<image src="@/static/images/cut-checked-icon.png" v-else
-															@click.stop="calculate('-',item)">
-														</image>
-														<text>{{item.count}}</text>
-														<image src="@/static/images/add-checked-icon.png"
-															@click.stop="calculate('+',item)">
-														</image>
-													</view>
-												</view>
-												<!-- ,calculate('+',item); -->
-												<!-- <view class="drinkaddCar" @click.stop="addCar">选好了
-												</view> -->
-											</view>
-										</view>
-										<!-- <view v-html="item.detail" style="padding: 15rpx 0  100rpx 0;"></view>
-										 -->
-										<!-- <rich-text :nodes="item.detail" id="box" class="boxds main_box"
-											style="padding: 15rpx 0  60rpx 0 ;">
-										</rich-text> -->
-										<view class="detai_boxList">
-											<view class="listpage" v-for="(n,t) in item.propertyList" :key="t">
-												<view class="tit">
-													{{n.propertyName}}
-													<font class="cheakall" v-if="n.propertyName=='加料'">(可以多选哦)</font>
-												</view>
-												<view class="list_box">
-													<view class="list" v-for="(v,i) in n.optionList" :key="i"
-														@click.stop="optaddClass(n,v,item)"
-														:class="{active:ActiveClass(n.drinkObjectDetail,v)}">
-														{{v.optionName}}
-														<text v-if="Nameisshow(n,v)">
-															| ￥{{v.price}}</text>
-													</view>
-												</view>
-											</view>
-										</view>
-									</view>
 
-									<view class="detailcar">
-										<view class="fixed-btn">
-											<view class="left">
-												<!-- <image src="@/static/images/car1.png" mode=""></image> -->
-												价格：
-												<text class="total"><text style="font-size: 30rpx;">￥</text>
-													{{unitPrice.toFixed(2)}}</text>
-											</view>
-											<view class="right">
-												<!-- <button class="btn" v-if="item.count == 0">选好了</button> -->
-												<button class="btn btn-light" @click.stop="addCar">加入购物车
-												</button>
-											</view>
-										</view>
-									</view>
-								</view>
+				<!-- 可滚动内容区 -->
+				<scroll-view scroll-y class="content">
+					<!-- 商品主图 -->
+					<image class="main-image" :src="item.pictureUrl" mode="widthFix"></image>
+
+					<!-- 商品基础信息 -->
+					<view class="info-section">
+						<view class="title">{{item.drinkName}}</view>
+						<view class="description">{{item.remark || ''}}</view>
+					</view>
+
+					<!-- 规格选择 -->
+					<view class="spec-section" v-for="(spec, index) in item.propertyList" :key="index">
+						<view class="spec-title">
+							{{spec.propertyName}}
+							<text class="spec-hint" v-if="spec.propertyName=='加料'">(可多选)</text>
+						</view>
+						<view class="spec-options">
+							<view class="option-tag" v-for="(option, idx) in spec.optionList" :key="idx"
+								@click.stop="optaddClass(spec, option, item)"
+								:class="{ 'active': ActiveClass(spec.drinkObjectDetail, option) }">
+								{{option.optionName}}
+								<text v-if="Nameisshow(spec, option)" class="option-price"> | ￥{{option.price}}</text>
 							</view>
 						</view>
+					</view>
+				</scroll-view>
+
+				<!-- 底部操作栏 -->
+				<view class="footer">
+					<view class="price-section">
+						<text class="price-symbol">￥</text>
+						<text class="price-amount">{{unitPrice.toFixed(2)}}</text>
+					</view>
+					<view class="actions">
+						<view class="quantity-selector" v-if="item.count > 0">
+							<image src="@/static/images/cut-checked-icon.png" class="selector-btn"
+								@click.stop="calculate('-', item)"></image>
+							<text class="quantity-text">{{item.count}}</text>
+							<image src="@/static/images/add-checked-icon.png" class="selector-btn"
+								@click.stop="calculate('+', item)"></image>
+						</view>
+						<button class="add-to-cart-btn" @click.stop="addCar">加入购物车</button>
 					</view>
 				</view>
 			</view>
@@ -101,23 +63,39 @@
 </template>
 
 <script>
+	import { getDrinkDetail, getDrinkScrapDetail } from "@/static/js/drinkMockData.js"
+	
 	export default {
 		data() {
 			return {
+				/** @type {boolean} - 控制弹窗的显示与隐藏 */
 				showRoomDetail: false,
-				// 当前索引
+				/** @type {number} - 当前轮播图索引 (此页面未使用) */
 				currentNum: 0,
+				/** 
+				 * @type {object}
+				 * @property {number} count - 商品在购物车中的数量
+				 * @property {?string} remark - 商品描述
+				 * @property {number} lowestPrice - 商品基础价格
+				 * @property {string} drinkName - 商品名称
+				 * @property {string} pictureUrl - 商品图片URL
+				 * @property {?Array<object>} propertyList - 商品规格属性列表
+				 */
 				item: {
-					count: '',
+					count: 0,
 					remark: null,
-					lowestPrice: '',
+					lowestPrice: 0,
 					drinkName: '',
 					pictureUrl: '',
 					propertyList: null,
 				},
+				/** @type {number} - 根据当前所选规格计算出的单位价格 */
 				unitPrice: 0,
+				/** @type {number} - 加入购物车时商品的总价 (此变量似乎可以优化掉) */
 				addCarunitPrice: 0,
+				/** @type {boolean} - 标记当前商品是否为小料 */
 				isScrap: false,
+				/** @type {object} - “加料”中“常规”选项的默认对象 */
 				ConObje: {
 					drinkPropertyId: "174521708100194314",
 					isScrap: true,
@@ -125,557 +103,373 @@
 					optionName: "常规",
 					price: 0
 				},
+				/** @type {string} - “常规”选项的文本，用于逻辑判断 */
 				ConTxt: '常规',
+				/** @type {string} - “加料”属性的文本，用于逻辑判断 */
 				feedTxt: '加料',
+				/** @type {?object} - 缓存待加入购物车的商品信息 */
+				detailCar2: null,
 			};
 		},
 		methods: {
-			init(item, type) {
-				// console.log(item);
-				item = {
+			/**
+			 * @description 初始化组件，获取饮品详情并显示弹窗。
+			 * @param {object} item - 从列表页传递过来的商品基本信息。
+			 * @param {boolean} [type=false] - 标记是否为小料。
+			 * @returns {void}
+			 */
+			async init(item, type) {
+				// 复制并重置item对象，避免直接修改父组件状态
+				let currentItem = {
 					count: 0,
 					drinkId: item.drinkId,
 					lowestPrice: item.lowestPrice,
-				}
-				// item.count = 1;
-				//小料
-				if (type) {
-					this.isScrap = true;
-					this.$http({
-						url: `/fishery/drink/scrap/get-drink-scrap-by-id/${item.drinkId}`,
-						method: 'get',
-					}).then(res => {
-						this.item = Object.assign({}, res.data, {
-							count: item.count,
-							drinkName: res.data.scrapName,
-							lowestPrice: (res.data.price + res.data.packPrice),
-							drinkTypeId: res.data.drinkTypeId
-						});
-						// console.log((res.data.price + res.data.packPrice), "================9999");
-						this.unitPrice = (res.data.price + res.data.packPrice);
-					})
-				} else {
-					this.isScrap = false;
-					this.$http({
-						url: '/fishery/drink/get-drink-detail',
-						method: 'get',
-						data: {
-							drinkId: item.drinkId
+				};
+
+				this.isScrap = !!type;
+
+				try {
+					const res = this.isScrap ?
+						await getDrinkScrapDetail(currentItem.drinkId) :
+						await getDrinkDetail(currentItem.drinkId);
+
+					if (res.code === 200 && res.data) {
+						const data = res.data;
+						// 为小料数据结构做兼容处理
+						if (this.isScrap) {
+							data.drinkName = data.scrapName;
+							data.lowestPrice = data.price + data.packPrice;
 						}
-					}).then(res => {
-						let listDetail = '';
-						if (uni.getStorageSync("drinkdatalist")) {
-							listDetail = uni.getStorageSync("drinkdatalist").find(item2 => item2.drinkId == res
-								.data.drinkId
-							);
+
+						// 初始化规格属性，默认选中第一项
+						if (data.propertyList) {
+							data.propertyList.forEach(prop => {
+								if (prop.propertyName === this.feedTxt) {
+									prop.optionList.unshift(this.ConObje);
+								}
+								prop.drinkObjectDetail = [prop.optionList[0]];
+							});
 						}
-						// console.log(uni.getStorageSync("drinkdatalist"));
-						// console.log("item44========", item);
-						// console.log("res.data=======", res.data);
-						// console.log('listDetail===========', listDetail);
-
-						// console.log(res.data.propertyList, "========UUUU");
-						res.data.propertyList.map(item5 => {
-							if ('加料' == item5.propertyName) {
-								item5['optionList'].unshift({
-									drinkPropertyId: "174521708100194314",
-									isScrap: true,
-									optionId: "1744500000",
-									optionName: "常规",
-									price: 0
-								});
-								// console.log(item5, "========加料");
-							} else {
-								// console.log(item5, "========0000加料");
-							}
-						});
-						// console.log(res.data, "=======>>.lllll");
-
-						//回显高亮选项
-						// res.data.propertyList.forEach(drinkdata => {drinkdata['drinkObjectDetail'] = [drinkdata['optionList'][0]];
-						res.data.propertyList.forEach(drinkdata => {
-							drinkdata['drinkObjectDetail'] = [drinkdata['optionList'][0]];
-						});
-
-						// if (item.count > 0) {
-						// 	// console.log("a", "================>")
-						// 	// console.log("================>", res.data.propertyList)
-						// 	res.data.propertyList.forEach((drinkdata, nn) => {
-						// 		drinkdata['drinkObjectDetail'] = listDetail['propertyList'][nn][
-						// 			'drinkObjectDetail'
-						// 		];
-						// 	});
-						// } else {
-						// 	// console.log("b", "================>")
-						// 	res.data.propertyList.forEach(drinkdata => {
-						// 		drinkdata['drinkObjectDetail'] = [drinkdata['optionList'][0]];
-						// 	});
-						// }
-
-
-						// this.item = res.data; 
-						// this.item.lowestPrice = item.lowestPrice;
-						res.data.count = item.count;
-						res.data.lowestPrice = item.lowestPrice;
-						// console.log(res.data, "======222");
-						// this.item = Object.assign({}, res.data, {
-						// 	count: item.count,
-						// 	lowestPrice: item.lowestPrice,
-						// 	// drinkObjectDetail: [],
-						// });
-
-						this.item = res.data;
-						// this.item.count = 1;
-						// console.log("this.item=======", this.item);
-					});
+						
+						// 合并数据并更新到组件的item
+						this.item = Object.assign({}, data, currentItem);
+						this.unitPrice = data.lowestPrice || 0;
+					}
+				} catch (error) {
+					console.error(`获取${this.isScrap ? '小料' : '饮品'}详情失败:`, error);
+					this.$showToast(`获取${this.isScrap ? '小料' : '饮品'}详情失败`);
 				}
+
 				this.showRoomDetail = true;
 			},
-			//购物数量
+
+			/**
+			 * @description 修改商品数量。
+			 * @param {string} type - 操作类型, '+' 为增加, '-' 为减少。
+			 * @param {object} data - 当前商品对象。
+			 * @returns {void}
+			 */
 			calculate(type, data) {
-				if (data.count >= 0) {
-					data.unitPrice = this.unitPrice;
-					data.isScrap = this.isScrap;
-					// console.log(data, "==========数量");
-					// console.log(data, this.unitPrice, "======qq");
-					if ('+' === type) {
-						// console.log(this.unitPrice, "=====dff");
-						data = Object.assign({}, data, {
-							count: data.count += 1,
-							// PS:**小料 && 属性ID同步价格
-							drinkId: data.drinkScrapId || data.drinkId,
-							unitPrice: data.unitPrice
-						});
-						// this.$parent.countfun(data);
-					} else {
-						data = Object.assign({}, data, {
-							count: data.count -= 1,
-							// PS:**小料 && 属性ID同步价格
-							drinkId: data.drinkScrapId || data.drinkId,
-							unitPrice: data.unitPrice
-						});
-						// this.$parent.countfun(data);
-					}
+				if (type === '+') {
+					data.count++;
+				} else if (type === '-' && data.count > 0) {
+					data.count--;
 				}
-				// this.showRoomDetail = false,
-				// console.log("=========加减", JSON.stringify(data));
-				this.detailCar2 = (data);
-				// this.$parent.countfun(data);
+				// 缓存更新后的商品信息，用于加入购物车
+				this.detailCar2 = { ...data, unitPrice: this.unitPrice, isScrap: this.isScrap };
 			},
-			//加入购物车
+
+			/**
+			 * @description 将当前选定规格的商品加入购物车。
+			 * @returns {void}
+			 */
 			addCar() {
-				if (0 == this.item.count) {
+				if (this.item.count === 0) {
 					this.calculate('+', this.item);
+				}
+
+				if (this.detailCar2) {
 					this.$parent.countfun(this.detailCar2);
 				} else {
-					if (this.detailCar2) {
-						this.$parent.countfun(this.detailCar2);
-					} else {
-						this.$showToast(`系统错误`, 4000);
-					}
+					// 如果detailCar2为空，则基于当前item状态构建
+					const currentItem = { ...this.item, unitPrice: this.unitPrice, isScrap: this.isScrap };
+					this.$parent.countfun(currentItem);
 				}
 				this.showRoomDetail = false;
-
-				// console.log(this.detailCar2, "====fff");
-
-
 			},
 
-			ActiveClass(item, t) {
-				for (var i = 0, len = item.length; i < len; i++) {
-					if (item[i].optionId == t.optionId) {
-						return true;
-					}
-				}
+			/**
+			 * @description 检查规格选项是否应处于激活状态。
+			 * @param {Array<object>} selectedOptions - 当前规格已选中的选项列表。
+			 * @param {object} currentOption - 当前正在渲染的选项。
+			 * @returns {boolean} - 如果当前选项被选中，则返回true。
+			 */
+			ActiveClass(selectedOptions, currentOption) {
+				return selectedOptions.some(option => option.optionId === currentOption.optionId);
 			},
-			//选择的饮品属性
-			optaddClass(n, l, item) {
-				let d = n.drinkObjectDetail;
-				let add = n.drinkObjectDetail.some(d => d.optionId === l.optionId);
-				if (n.propertyName == this.feedTxt) {
-					// console.log((n));
-					// console.log((l));
-					// console.log(item);
-					if (!add) {
-						n.drinkObjectDetail.push(l);
-						let sliceIndex = n.drinkObjectDetail.findIndex(d => d.optionName === this.ConTxt);
-						if (-1 !== sliceIndex) {
-							if (this.ConTxt !== l.optionName) {
-								n.drinkObjectDetail.splice(sliceIndex, 1)
-							}
-							if (this.ConTxt === l.optionName) {
-								n.drinkObjectDetail = [];
-								n.drinkObjectDetail.unshift(this.ConObje);
-							}
+
+			/**
+			 * @description 处理用户点击规格选项的逻辑。
+			 * @param {object} spec - 当前规格组 (如: { propertyName: '温度', ... })。
+			 * @param {object} option - 用户点击的规格选项。
+			 * @param {object} item - 当前商品对象。
+			 * @returns {void}
+			 */
+			optaddClass(spec, option, item) {
+				const selected = spec.drinkObjectDetail;
+				const isSelected = selected.some(o => o.optionId === option.optionId);
+
+				// 处理多选逻辑（如“加料”）
+				if (spec.propertyName === this.feedTxt) {
+					if (isSelected) {
+						// 如果只剩一个选项，则不允许取消
+						if (selected.length > 1) {
+							const index = selected.findIndex(o => o.optionId === option.optionId);
+							selected.splice(index, 1);
 						}
-
 					} else {
-						//保留一个选项
-						if (n.drinkObjectDetail.length != 1) {
-							n.drinkObjectDetail.splice(n.drinkObjectDetail.findIndex(d => d.optionId === l.optionId), 1)
+						// 移除“常规”选项如果它存在
+						const regularIndex = selected.findIndex(o => o.optionName === this.ConTxt);
+						if (regularIndex !== -1) {
+							selected.splice(regularIndex, 1);
 						}
+						selected.push(option);
 					}
-				} else {
-					if (!add) {
-						if (n.drinkObjectDetail.length >= 1) {
-							n.drinkObjectDetail.shift();
-						}
-						n.drinkObjectDetail.push(l);
+					// 如果清空了所有加料，则自动选回“常规”
+					if (selected.length === 0) {
+						selected.push(this.ConObje);
 					}
-				}
-				//回填属性选择的价格
-				item['unitPrice'] = this.unitPrice;
-				if (item['count'] > 0) {
-					// console.log("=========item", JSON.stringify(item));
-					// this.$parent.countfun(item);
-					this.detailCar2 = item;
-				} else {
-					// console.log(22);
+				} else { // 处理单选逻辑
+					spec.drinkObjectDetail = [option];
 				}
 
-				// try {
-				// 	n.drinkObjectDetail.forEach(item => {
-				// 		if (n.propertyName == '加料') {
-				// 			if (item.optionId === l.optionId) {
-				// 				console.log(1);
-				// 				throw Error('1111');
-
-				// 			} else {
-				// 				console.log(2);
-				// 				n.drinkObjectDetail.push(l);
-				// 			}
-				// 			console.log(d, "=======0000");
-				// 		} else {
-				// 			if (item.optionId !== l.optionId) {
-				// 				if (n.drinkObjectDetail.length >= 1) {
-				// 					n.drinkObjectDetail.shift();
-				// 				}
-				// 				n.drinkObjectDetail.push(l);
-				// 			} else {
-				// 				console.log(l, "======4aa");
-				// 			}
-				// 		}
-				// 	})
-				// } catch (e) {
-				// 	console.log(e, "======catch");
-				// }
-
+				// 如果商品已在购物车中，则更新其信息
+				if (item.count > 0) {
+					this.detailCar2 = { ...item, unitPrice: this.unitPrice, isScrap: this.isScrap };
+				}
 			},
 		},
 		computed: {
+			/**
+			 * @description 计算属性，用于判断规格选项的价格是否应该显示。
+			 * @returns {function(object, object): boolean}
+			 */
 			Nameisshow() {
-				return (p, t) => {
-					let k = false;
-					if (p.propertyName == '加料' || p.propertyName == '规格') {
-						k = true;
-						if ('加料' === p.propertyName && '常规' === t.optionName) {
-							k = false
-						}
-						// console.log(p, t, "=======kkkk")
+				return (spec, option) => {
+					// 默认只显示“规格”和“加料”的价格
+					let show = ['规格', '加料'].includes(spec.propertyName);
+					// “加料”中的“常规”选项不显示价格
+					if (spec.propertyName === this.feedTxt && option.optionName === this.ConTxt) {
+						show = false;
 					}
-					return k;
-					// return ['规格', '加料'].includes(p.propertyName);
+					return show;
 				}
 			},
 		},
 		watch: {
-			//规格，加料 小计
+			/**
+			 * @description 监听属性列表的变化，动态计算当前商品的总价。
+			 */
 			'item.propertyList': {
-				handler: function(n, o) {
-					// console.log(n, "2");
-					if (n) {
-						this.unitPrice = 0;
-						let p = n.filter(d => d.propertyName == '规格' || d.propertyName == '加料');
-						if (p.length > 0) {
-							p.forEach((item, i) => {
-								item.drinkObjectDetail.forEach((item2, ii) => {
-									this.unitPrice += Number(item2.price);
-								})
-							})
+				handler: function(newVal) {
+					if (newVal) {
+						let price = 0;
+						// 筛选出需要计价的属性（规格和加料）
+						const priceProperties = newVal.filter(p => ['规格', '加料'].includes(p.propertyName));
+						if (priceProperties.length > 0) {
+							priceProperties.forEach(prop => {
+								prop.drinkObjectDetail.forEach(option => {
+									price += Number(option.price);
+								});
+							});
+							this.unitPrice = price;
 						} else {
+							// 如果没有计价属性，则使用基础价格
 							this.unitPrice = this.item.lowestPrice;
 						}
-
 					}
 				},
 				immediate: true,
 				deep: true
 			},
-			//小计
+			/**
+			 * @description 监听商品数量变化，计算总价。
+			 * @note 此处的 addCarunitPrice 变量似乎与 unitPrice 功能重叠，可以考虑优化。
+			 */
 			'item.count': {
-				handler: function(n, o) {
-					// console.log(n, "=====11");
-					// console.log(this.unitPrice, "=====22");
-					if (0 < n) {
-						this.addCarunitPrice = this.unitPrice * n;
-						// this.unitPrice = this.unitPrice * n;
+				handler: function(newCount) {
+					if (newCount > 0) {
+						this.addCarunitPrice = this.unitPrice * newCount;
 					}
-					// console.log(n, '======p');
 				},
 				immediate: true,
-				depp: true
+				deep: true // 修正拼写错误 depp -> deep
 			}
 		}
 	}
 </script>
 
 <style lang="scss" scoped>
-	.drinkdetailpoup {
-		.notice-popup {
-			max-height: 1200rpx;
-		}
-
-		.detailcar {
-			.left {
-				align-items: center;
-				text-align: right;
-
-				& image {
-					width: 62rpx;
-					height: 62rpx;
-					margin-right: 10rpx;
-					vertical-align: -22rpx;
-				}
-
-				.plac {
-					font-size: 30rpx;
-					font-weight: 400;
-					color: #999999;
-				}
-			}
-
-			.fixed-btn {
-				& .right {
-					width: auto;
-				}
-			}
-		}
-
+	.container {
+		display: flex;
+		flex-direction: column;
+		height: 90vh; // 占据视窗高度的90%
+		background-color: #f7f7f7;
 	}
 
-	.shopboxScroll {
-		overflow: auto;
-		min-height: 500rpx;
-	}
+	.header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 20rpx 30rpx;
+		border-bottom: 1rpx solid #eee;
+		background-color: #fff;
 
-	.banner-wrap {
-		width: 100%;
-		margin: auto;
-
-		.banner-swiper {
-			height: 175px;
-
-			.banner-swiper-item {
-				border-radius: 8px;
-				width: 100%;
-				height: 175px;
-				overflow: hidden;
-			}
-
-			.banner-swiper-img {
-				display: block;
-				margin: auto;
-				width: 98%;
-				height: 100%;
-				border-radius: 8px;
-			}
-
-			.active {
-				height: 88.57%;
-				margin-top: 20px;
-				transition: all .1s ease-in 0s;
-				transform: translateY(0);
-			}
+		.header-title {
+			font-size: 32rpx;
+			font-weight: bold;
+			color: #333;
 		}
 	}
 
-	.box_right2 {
+	.content {
 		flex: 1;
-		padding: 18rpx 0rpx;
-		overflow: scroll;
-		font-size: 30rpx;
+		overflow-y: auto;
+		padding-bottom: 140rpx; // 为底部操作栏留出空间
 
-		.detailcar {}
-
-		.list {
-			margin: 0rpx 20rpx 0 0rpx;
-			display: flex;
-			background: #fff;
-
-
-			.imagebox {
-				width: 298rpx;
-				height: 298rpx;
-				margin-right: 16rpx;
-
-				& image {
-					width: 100%;
-					height: 298rpx;
-					margin-top: 7rpx;
-				}
-			}
-
-			.right_txt {
-				flex: 1;
-				padding-top: 24rpx;
-
-				.title {
-					font-size: 32rpx;
-					width: 100%;
-					display: block;
-					text-align: right;
-					border: none;
-					color: #000;
-					height: 75rpx;
-					line-height: 75rpx;
-				}
-
-				.drinkaddCar {
-					text-align: center;
-					color: #456686;
-					background: #F6FBFF;
-					border: 1rpx solid #456686;
-					height: 72rpx;
-					line-height: 66rpx;
-					background: #F6FBFF;
-					border-radius: 60rpx;
-					padding: 0px 30rpx;
-					margin-bottom: 16rpx;
-					margin-top: 39rpx;
-				}
-
-				.box_txt {
-					font-size: 26rpx;
-					font-family: PingFangSC-Regular, PingFang SC;
-					font-weight: 400;
-					color: #999999;
-					text-indent: 10rpx;
-					max-height: 168rpx;
-					display: -webkit-box;
-					-webkit-line-clamp: 5;
-					-webkit-box-orient: vertical;
-					text-align: justify;
-					overflow: hidden;
-				}
-
-				.money {
-					padding-top: 20rpx;
-					display: flex;
-					justify-content: space-between;
-
-					.mon_txt {
-						color: #456686;
-						font-size: 46rpx;
-
-						& text {
-							font-size: 28rpx;
-						}
-					}
-
-					.computed {
-						padding-top: 12rpx;
-						display: flex;
-						color: #333333;
-
-						.carbox {
-							padding: 0 11rpx;
-							background: #456686;
-							border-radius: 10rpx;
-							color: #fff;
-							position: relative;
-							vertical-align: middle;
-							display: inline-block;
-							font-size: 24rpx;
-							height: 50rpx;
-							line-height: 49rpx;
-
-							.num {
-								border-radius: 50%;
-								background: red;
-								position: absolute;
-								top: 0;
-								right: 10px;
-								-webkit-transform: translateY(-81%) translateX(86%);
-								transform: translateY(-81%) translateX(86%);
-								background-color: #f56c6c;
-								border-radius: 10px;
-								color: #fff;
-								display: inline-block;
-								font-size: 12px;
-								height: 18px;
-								line-height: 18px;
-								padding: 0 6px;
-								text-align: center;
-							}
-						}
-
-						& image:first-child {
-							margin-left: 20rpx;
-						}
-
-						& text {
-							vertical-align: top;
-							padding: 0 15rpx;
-						}
-
-						image {
-							width: 42rpx;
-							height: 42rpx;
-						}
-					}
-
-				}
-			}
-
+		.main-image {
+			width: 100%;
+			display: block;
 		}
 
-		.detai_boxList {
-			padding: 31rpx 30px 110rpx 30rpx;
-			font-family: PingFangSC-Medium, PingFang SC;
+		.info-section {
+			padding: 30rpx;
+			background-color: #fff;
+			border-bottom: 1rpx solid #eee;
 
-			.tit {
+			.title {
+				font-size: 40rpx;
+				font-weight: bold;
+				color: #333;
+			}
+
+			.description {
+				font-size: 24rpx;
+				color: #999;
+				margin-top: 10rpx;
+			}
+		}
+
+		.spec-section {
+			padding: 30rpx;
+			background-color: #fff;
+			margin-top: 20rpx;
+
+			.spec-title {
 				font-size: 28rpx;
-				font-weight: 600;
-				color: #000000;
-				height: 70rpx;
-				line-height: 70rpx;
-				margin-bottom: 10rpx;
+				font-weight: bold;
+				color: #333;
+				margin-bottom: 20rpx;
 
-				font {
-					padding-left: 5rpx;
-					color: #456686;
+				.spec-hint {
 					font-size: 24rpx;
+					color: #999;
+					font-weight: normal;
+					margin-left: 10rpx;
 				}
 			}
 
-			.list_box {
-				font-size: 28rpx;
-				font-weight: 500;
+			.spec-options {
 				display: flex;
 				flex-wrap: wrap;
+				gap: 20rpx;
 
-				& text {
-					padding-left: 8rpx;
-				}
+				.option-tag {
+					padding: 12rpx 30rpx;
+					background-color: #f3f4f6;
+					border-radius: 30rpx;
+					font-size: 26rpx;
+					color: #333;
+					transition: all 0.2s;
 
-				& .list {
-					color: #000;
-					height: 72rpx;
-					line-height: 66rpx;
-					background: #F3F4F6;
-					border-radius: 60rpx;
-					padding: 0px 45rpx;
-					margin-bottom: 25rpx;
-					border: 1rpx solid #F6FBFF;
-				}
+					&.active {
+						background-color: #fff0e5;
+						color: #ff8d1a;
+						font-weight: bold;
+					}
 
-				& .list.active {
-					color: #003980;
-					background: #F2F6FF;
-					border: 1px solid #003980;
+					.option-price {
+						color: #999;
+						font-size: 22rpx;
+					}
 				}
 			}
 		}
+	}
 
+	.footer {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 20rpx 30rpx;
+		background-color: #fff;
+		border-top: 1rpx solid #eee;
+		padding-bottom: constant(safe-area-inset-bottom);
+		padding-bottom: env(safe-area-inset-bottom);
+
+		.price-section {
+			display: flex;
+			align-items: baseline;
+			color: #ff4d4f;
+
+			.price-symbol {
+				font-size: 28rpx;
+				font-weight: bold;
+			}
+
+			.price-amount {
+				font-size: 44rpx;
+				font-weight: bold;
+			}
+		}
+
+		.actions {
+			display: flex;
+			align-items: center;
+			gap: 20rpx;
+
+			.quantity-selector {
+				display: flex;
+				align-items: center;
+				gap: 20rpx;
+
+				.selector-btn {
+					width: 44rpx;
+					height: 44rpx;
+				}
+
+				.quantity-text {
+					font-size: 32rpx;
+					font-weight: bold;
+					color: #333;
+				}
+			}
+
+			.add-to-cart-btn {
+				padding: 0 40rpx;
+				height: 80rpx;
+				line-height: 80rpx;
+				background: linear-gradient(90deg, #ffd01e, #ff8d1a);
+				color: #fff;
+				border-radius: 40rpx;
+				font-size: 28rpx;
+				font-weight: bold;
+				border: none;
+			}
+		}
 	}
 </style>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>饮品静态数据测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .drink-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .drink-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        .drink-info {
+            flex: 1;
+        }
+        .drink-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .drink-price {
+            color: #e74c3c;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .drink-desc {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .category-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        .scrap-item {
+            display: inline-block;
+            background: #ecf0f1;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍹 饮品静态数据测试页面</h1>
+        <p>此页面用于验证饮品静态数据是否正确加载，所有图片均来自Unsplash真实网络图片。</p>
+        
+        <div class="category-title">☕ 咖啡类</div>
+        <div id="coffee-list"></div>
+        
+        <div class="category-title">🍵 茶饮类</div>
+        <div id="tea-list"></div>
+        
+        <div class="category-title">🍹 果汁类</div>
+        <div id="juice-list"></div>
+        
+        <div class="category-title">🧋 奶茶类</div>
+        <div id="milk-tea-list"></div>
+        
+        <div class="category-title">🍧 冰沙类</div>
+        <div id="smoothie-list"></div>
+        
+        <div class="category-title">🍯 小料类</div>
+        <div id="scrap-list"></div>
+    </div>
+
+    <script>
+        // 饮品数据
+        const drinkData = {
+            coffee: [
+                {
+                    name: "美式咖啡",
+                    price: 18.00,
+                    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop",
+                    desc: "经典美式咖啡，口感醇厚，提神醒脑"
+                },
+                {
+                    name: "拿铁咖啡",
+                    price: 22.00,
+                    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=400&fit=crop",
+                    desc: "香浓拿铁，奶香与咖啡完美融合"
+                },
+                {
+                    name: "卡布奇诺",
+                    price: 20.00,
+                    image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=400&fit=crop",
+                    desc: "经典卡布奇诺，浓郁奶泡与咖啡的完美结合"
+                }
+            ],
+            tea: [
+                {
+                    name: "柠檬蜂蜜茶",
+                    price: 15.00,
+                    image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=400&fit=crop",
+                    desc: "清新柠檬配蜂蜜，酸甜可口，润燥养颜"
+                },
+                {
+                    name: "茉莉花茶",
+                    price: 12.00,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop",
+                    desc: "清香茉莉花茶，花香淡雅，回味甘甜"
+                }
+            ],
+            juice: [
+                {
+                    name: "鲜榨橙汁",
+                    price: 16.00,
+                    image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&h=400&fit=crop",
+                    desc: "新鲜橙子现榨，维C丰富，酸甜可口"
+                },
+                {
+                    name: "西瓜汁",
+                    price: 14.00,
+                    image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&h=400&fit=crop",
+                    desc: "夏日必备，清甜解渴，消暑降温"
+                }
+            ],
+            milkTea: [
+                {
+                    name: "珍珠奶茶",
+                    price: 18.00,
+                    image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&h=400&fit=crop",
+                    desc: "经典珍珠奶茶，Q弹珍珠配香浓奶茶"
+                },
+                {
+                    name: "红豆奶茶",
+                    price: 20.00,
+                    image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&h=400&fit=crop",
+                    desc: "香甜红豆配奶茶，口感丰富，营养美味"
+                }
+            ],
+            smoothie: [
+                {
+                    name: "芒果冰沙",
+                    price: 22.00,
+                    image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=400&fit=crop",
+                    desc: "新鲜芒果制作，冰爽香甜，夏日首选"
+                },
+                {
+                    name: "草莓冰沙",
+                    price: 20.00,
+                    image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=400&fit=crop",
+                    desc: "新鲜草莓制作，酸甜可口，颜值超高"
+                }
+            ],
+            scrap: [
+                "珍珠", "椰果", "红豆", "布丁", "仙草", "西米", "芋圆", "燕麦"
+            ]
+        };
+
+        // 渲染饮品列表
+        function renderDrinkList(category, containerId) {
+            const container = document.getElementById(containerId);
+            const drinks = drinkData[category];
+            
+            drinks.forEach(drink => {
+                const drinkItem = document.createElement('div');
+                drinkItem.className = 'drink-item';
+                
+                if (typeof drink === 'string') {
+                    // 小料
+                    drinkItem.innerHTML = `
+                        <div class="scrap-item">${drink}</div>
+                    `;
+                } else {
+                    // 饮品
+                    drinkItem.innerHTML = `
+                        <img src="${drink.image}" alt="${drink.name}" class="drink-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwIiB5PSI1MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+5Zu+54mH5Yqg6L295aSx6LSlPC90ZXh0Pjwvc3ZnPg=='">
+                        <div class="drink-info">
+                            <div class="drink-name">${drink.name}</div>
+                            <div class="drink-price">￥${drink.price.toFixed(2)}</div>
+                            <div class="drink-desc">${drink.desc}</div>
+                        </div>
+                    `;
+                }
+                
+                container.appendChild(drinkItem);
+            });
+        }
+
+        // 页面加载完成后渲染所有列表
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDrinkList('coffee', 'coffee-list');
+            renderDrinkList('tea', 'tea-list');
+            renderDrinkList('juice', 'juice-list');
+            renderDrinkList('milkTea', 'milk-tea-list');
+            renderDrinkList('smoothie', 'smoothie-list');
+            renderDrinkList('scrap', 'scrap-list');
+        });
+    </script>
+</body>
+</html>

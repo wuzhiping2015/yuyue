@@ -109,83 +109,42 @@
 			// 确定并生成订单
 			handleConfirm() {
 				if (this.total > 0) {
-					// this.drinkcar.orderDetailList.map(item => delete item.pictureUrl);
+					// 模拟订单生成
 					this.drinkcar.steamshipId = this.steamshipId;
-					this.$http({
-						url: "/fishery/order/add-drink-order",
-						method: "post",
-						data: this.drinkcar,
-					}).then((res2) => {
-						if (res2.code == 200 && res2.data) {
-							// console.log(res, "======000");
-							// console.log(this.drinkcar, "======111");
-							// 微信支付 
-							let orderId = res2.data;
-
-							this.$http({
-								url: "/fishery/wechat/order/prepay",
-								method: "post",
-								data: {
-									orderId: res2.data
-								},
-							}).then((res) => {
-								if (res.code == 200 && res.data) {
-									let that = this;
-									uni.requestPayment({
-										provider: 'wxpay',
-										timeStamp: res.data.timeStamp,
-										nonceStr: res.data.nonceStr,
-										package: res.data.packageValue,
-										signType: res.data.signType,
-										paySign: res.data.paySign,
-										success: function(res) {
-
-											uni.setStorageSync('tabsIndex', 5);
-											uni.setStorageSync('orderType', 4);
-											// uni.StorageSync('orderStatusList', []);
-											uni.removeStorageSync('drinkdatalist');
-											that.$showToast("支付成功");
-											setTimeout(() => {
-												uni.switchTab({
-													url: '/pages/order/order'
-												})
-											}, 600)
-										},
-										fail: function(err) {
-											//取消支付
-											that.$http({
-												url: '/fishery/wechat/order/cancel',
-												method: 'post',
-												data: {
-													orderId: orderId
-												}
-											}).then(res => {
-												uni.setStorageSync('tabsIndex', 5);
-												uni.setStorageSync('orderType', 4);
-												uni.removeStorageSync('drinkdatalist');
-												that.$showToast("已取消支付");
-												setTimeout(() => {
-													uni.switchTab({
-														url: '/pages/order/order'
-													})
-												}, 600)
-											});
-										}
+					
+					// 生成模拟订单ID
+					const orderId = "DRINK_" + Date.now();
+					
+					// 模拟支付流程
+					uni.showModal({
+						title: '模拟支付',
+						content: `订单总额：￥${this.total}，是否确认支付？`,
+						success: (res) => {
+							if (res.confirm) {
+								// 模拟支付成功
+								uni.setStorageSync('tabsIndex', 5);
+								uni.setStorageSync('orderType', 4);
+								uni.removeStorageSync('drinkdatalist');
+								this.$showToast("支付成功");
+								setTimeout(() => {
+									uni.switchTab({
+										url: '/pages/order/order'
 									})
-								} else {
-									this.$showToast(res.code);
-								}
-							})
-
-							// url: "/pages_drink/drink/orderInfo?orderInfo=" + encodeURIComponent(this.drinkcar,(res.data))
-							// uni.navigateTo({
-							// 	url: "/pages_drink/drink/orderInfo?orderId=" + res.data
-							// })
-
-							// uni.navigateTo({url:'/pages/setSeal/index?seal='+encodeURIComponent(JSON.stringify(seal))+"&cStorageModel"+encodeURIComponent(JSON.stringify(cStorageModel))})
-
+								}, 600)
+							} else {
+								// 模拟取消支付
+								uni.setStorageSync('tabsIndex', 5);
+								uni.setStorageSync('orderType', 4);
+								uni.removeStorageSync('drinkdatalist');
+								this.$showToast("已取消支付");
+								setTimeout(() => {
+									uni.switchTab({
+										url: '/pages/order/order'
+									})
+								}, 600)
+							}
 						}
-					})
+					});
 				}
 			}
 		}

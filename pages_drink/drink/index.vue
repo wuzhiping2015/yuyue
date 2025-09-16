@@ -21,7 +21,7 @@
 				<view class="box_right">
 					<view class="right_com">
 						<view v-if="drinkList.length==0">
-							<u-empty mode="data" icon="http://cdn.uviewui.com/uview/empty/data.png" text="暂无数据">
+							<u-empty mode="data" text="暂无数据">
 							</u-empty>
 						</view>
 						<view class="list" v-else v-for="(item ,i) in drinkList" :key="i"
@@ -39,30 +39,11 @@
 										<!-- <text class="c999">/{{item.goodsUnit}}</text> -->
 									</view>
 									<view class="computed">
-										<!-- <image src="@/static/images/cut-disabled-icon.png" v-if="0===item.count">
-										</image> -->
-										<!-- @click.stop="countfun('-',item)" -->
-										<!-- <view v-show="Number(item.count)>0">
-											<image src="@/static/images/cut-checked-icon.png">
-											</image>
-											<text>{{item.count}}</text>
-											<image src="@/static/images/add-checked-icon.png">
-											</image>
-										</view> -->
-										<!-- {{typeof item.count}} -->
-										<!-- v-show="Number(item.count)==0" -->
-										<view>
-											<view class="txt">
-												<view class="num" v-if="item.count>0">{{item.count}}
-												</view>
-												选规格
-											</view>
-										</view>
-										<!-- <view class="txt">
+										<view class="txt">
 											<view class="num" v-if="item.count>0">{{item.count}}
 											</view>
 											选规格
-										</view> -->
+										</view>
 									</view>
 								</view>
 							</view>
@@ -75,11 +56,11 @@
 			<!-- 合计 -->
 			<view class="fixed-btn">
 				<view class="left" v-if="total == 0">
-					<image src="@/static/images/car.png" mode=""></image>
+					<image class="cart-icon" src="@/static/images/car.png" mode=""></image>
 					合计：<text class="total"> {{total}} 元</text>
 				</view>
 				<view class="left" v-else @click="drinkCarfun">
-					<image src="@/static/images/car1.png" mode=""></image>
+					<image class="cart-icon" src="@/static/images/car1.png" mode=""></image>
 					合计：<text class="total"> {{total}} 元</text>
 				</view>
 				<view class="right">
@@ -100,6 +81,12 @@
 <script>
 	import detail from "./detail.vue"
 	import drinkCar from "./drinkCar.vue"
+	import { 
+		getDrinkTypeList, 
+		getDrinkList, 
+		getDrinkScrapList 
+	} from "@/static/js/drinkMockData.js"
+	
 	export default {
 		name: 'drinkIndex',
 		components: {
@@ -239,16 +226,9 @@
 
 			},
 			//分类
-			drinktypelist() {
-				this.$http({
-					url: "/fishery/drink/type/page-drink-type-list",
-					method: "get",
-					data: {
-						pageNumber: 1,
-						pageSize: 20,
-						steamshipId: this.steamshipId,
-					},
-				}).then((res) => {
+			async drinktypelist() {
+				try {
+					const res = await getDrinkTypeList();
 					if (res.code == 200 && res.data.data) {
 						this.listBar = [
 							...res.data.data,
@@ -261,22 +241,21 @@
 					//如果默认显示全部就注释下面的
 					this.parts.drinkTypeId = uni.getStorageSync("drinkTypeId") || res.data.data[0].drinkTypeId;
 					// console.log(this.parts.drinkTypeId, "========drinkTypeId2");
-				});
-
+				} catch (error) {
+					console.error("获取饮品分类失败:", error);
+					this.$showToast("获取饮品分类失败");
+				}
 			},
 
 			//小料
-			drinkscraplist() {
-				this.$http({
-					url: '/fishery/drink/scrap/page-drink-scrap-list',
-					method: 'get',
-					data: {
+			async drinkscraplist() {
+				try {
+					const item = await getDrinkScrapList({
 						pageNumber: 1,
 						pageSize: 20,
-						isActive: true,
-						steamshipId: this.steamshipId,
-					}
-				}).then(item => {
+						isActive: true
+					});
+					
 					var arr1 = this.drinkdatalist; //store原数组
 					// console.log(item, "====ffff");
 					item.data.data.forEach((val) => val.count = 0);
@@ -287,7 +266,9 @@
 							drinkId: data.drinkScrapId, //小料ID
 							lowestPrice: (data.price + data.packPrice).toFixed(2),
 							pictureUrl: data.pictureUrl,
-							count: data.count
+							count: data.count,
+							unitPrice: data.price + data.packPrice,
+							isScrap: true
 						}
 					});
 					//轮询比对找价格
@@ -313,32 +294,32 @@
 						this.drinkcount();
 					})
 					// console.log(newlist, "=======小料5");
-				})
+				} catch (error) {
+					console.error("获取小料列表失败:", error);
+					this.$showToast("获取小料列表失败");
+				}
 			},
 
 			//分页获取商品列表 *切换分类
-			pagedrinkList() {
-				let {
-					// goodsName,
-					drinkTypeId
-				} = {
-					...this.parts
-				};
-				// if (this.parts.goodsName == '全部') {
-				// 	goodsName = '';
-				// }
-				this.$http({
-					url: "/fishery/drink/page-drink-list",
-					method: "get",
-					data: {
+			async pagedrinkList() {
+				try {
+					let {
+						// goodsName,
+						drinkTypeId
+					} = {
+						...this.parts
+					};
+					// if (this.parts.goodsName == '全部') {
+					// 	goodsName = '';
+					// }
+					const res = await getDrinkList({
 						pageNumber: this.pageNumber, //页码
 						pageSize: this.pageSize, //每页个数
-						steamshipId: this.steamshipId, //轮船ID
 						drinkName: this.keyword || '',
 						drinkTypeId: drinkTypeId || '', //列ID
 						isActive: true,
-					},
-				}).then((res) => {
+					});
+					
 					if (res.code == 200 && res.data) {
 						// var arr1 = this.drinkdatalist; //store原数组
 						var arr1 = uni.getStorageSync('drinkdatalist') || [];
@@ -392,7 +373,10 @@
 					} else {
 						this.$showToast("分页获取商品列表~ERROR");
 					}
-				})
+				} catch (error) {
+					console.error("获取饮品列表失败:", error);
+					this.$showToast("获取饮品列表失败");
+				}
 			},
 			//数量 加减
 			countfun(data2) {
@@ -822,7 +806,7 @@
 
 	.fixed-btn {
 		.left {
-			& image {
+			.cart-icon {
 				width: 60rpx;
 				height: 60rpx;
 				vertical-align: -22rpx;
@@ -865,18 +849,13 @@
 			font-size: 28rpx;
 
 			.title {
+				overflow: hidden;
 				text-overflow: ellipsis;
 				display: -webkit-box;
 				-webkit-line-clamp: 2;
+				line-clamp: 2;
 				-webkit-box-orient: vertical;
-				display: -moz-box;
-				-moz-line-clamp: 2;
-				-moz-box-orient: vertical;
-				overflow-wrap: break-word;
-				word-break: break-all;
-				white-space: normal;
-				overflow: hidden;
-				height: 71rpx;
+				height: 71rpx; /* 保持原有的固定高度 */
 			}
 
 			.money {

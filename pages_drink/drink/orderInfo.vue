@@ -75,59 +75,40 @@
 		},
 
 		methods: {
-			// 微信支付
+			// 模拟支付
 			handlePay() {
-				let orderId = this.orderInfo.orderId;
-				this.$http({
-					url: "/fishery/wechat/order/prepay",
-					method: "post",
-					data: {
-						orderId: this.orderInfo.data
-					},
-				}).then((res) => {
-					if (res.code == 200 && res.data) {
-						let that = this;
-						uni.requestPayment({
-							provider: 'wxpay',
-							timeStamp: res.data.timeStamp,
-							nonceStr: res.data.nonceStr,
-							package: res.data.packageValue,
-							signType: res.data.signType,
-							paySign: res.data.paySign,
-							success: function(res) {
-								uni.setStorageSync('tabsIndex', 5);
-								uni.setStorageSync('orderType', "4");
-								uni.setStorageSync('orderStatusList', []);
-								that.$showToast("支付成功");
-								setTimeout(() => {
-									uni.switchTab({
-										url: '/pages/order/order'
-									})
-								}, 600)
-							},
-							fail: function(err) {
-								//取消支付
-								that.$http({
-									url: '/fishery/wechat/order/cancel',
-									method: 'post',
-									data: {
-										orderId: orderId
-									}
-								}).then(res => {
-									uni.setStorageSync('tabsIndex', 5);
-									uni.setStorageSync('orderType', "4");
-									uni.setStorageSync('orderStatusList', []);
-									that.$showToast("已取消支付");
-									setTimeout(() => {
-										uni.switchTab({
-											url: '/pages/order/order'
-										})
-									}, 600)
-								});
-							}
-						})
+				let orderId = this.orderInfo.data || this.orderInfo.orderId;
+				
+				// 模拟支付流程
+				uni.showModal({
+					title: '模拟支付',
+					content: `订单号：${orderId}，是否确认支付？`,
+					success: (res) => {
+						if (res.confirm) {
+							// 模拟支付成功
+							uni.setStorageSync('tabsIndex', 5);
+							uni.setStorageSync('orderType', "4");
+							uni.setStorageSync('orderStatusList', []);
+							this.$showToast("支付成功");
+							setTimeout(() => {
+								uni.switchTab({
+									url: '/pages/order/order'
+								})
+							}, 600)
+						} else {
+							// 模拟取消支付
+							uni.setStorageSync('tabsIndex', 5);
+							uni.setStorageSync('orderType', "4");
+							uni.setStorageSync('orderStatusList', []);
+							this.$showToast("已取消支付");
+							setTimeout(() => {
+								uni.switchTab({
+									url: '/pages/order/order'
+								})
+							}, 600)
+						}
 					}
-				})
+				});
 			},
 		}
 	}
