@@ -34,22 +34,23 @@
 			this.newslist();
 		},
 		methods: {
-			newslist() {
+			async newslist() {
 				//活动
-				this.$http({
-					url: "/fishery/wechat/news/page-news-list",
-					method: "get",
-					data: {
+				try {
+					const { getNewsList } = await import("@/static/js/homeMockData.js");
+					const res = await getNewsList({
 						...this.page,
 						steamshipId: this.steamshipId, //轮船ID
-					},
-				}).then((res) => {
-					if (res.code == 200 && res.data) {
+					});
+					if (res.code === 200 && res.data) {
 						this.newslistdata = res.data.data;
 					} else {
 						this.$showToast("最新活动~ERROR");
 					}
-				})
+				} catch (error) {
+					console.error("获取活动列表失败:", error);
+					this.$showToast("获取活动列表失败");
+				}
 			},
 			//活动
 			JumpDefault(item) {

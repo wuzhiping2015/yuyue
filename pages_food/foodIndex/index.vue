@@ -432,31 +432,26 @@
 
 			},
 			//分类
-			getshipdictbytypes() {
-				this.$http({
-					url: "/fishery/wechat/shipDict/get-ship-dict-by-types",
-					method: "get",
-					data: {
+			async getshipdictbytypes() {
+				try {
+					const { getFoodCategories } = await import("@/static/js/foodMockData.js");
+					const res = await getFoodCategories({
 						dictType: 1,
 						steamshipId: this.steamshipId,
-					},
-				}).then((res) => {
-					if (res.code == 200 && res.data) {
-						if (res.code == 200) {
-							this.listBar = res.data[1];
-							this.listBar = [{
-								shipDictId: "",
-								dictLabel: "全部"
-							}, ...this.listBar];
-							// this.listBar.unshift({
-							// 	shipDictId: "",
-							// 	dictLabel: "全部"
-							// });
-						}
+					});
+					if (res.code === 200 && res.data) {
+						this.listBar = res.data[1];
+						this.listBar = [{
+							shipDictId: "",
+							dictLabel: "全部"
+						}, ...this.listBar];
 					} else {
 						this.$showToast("批量根据类型查询分类错误~");
 					}
-				})
+				} catch (error) {
+					console.error("获取菜品分类失败:", error);
+					this.$showToast("获取菜品分类失败");
+				}
 			},
 			//搜索
 			searchClick() {
@@ -531,25 +526,23 @@
 			},
 
 			//菜品分页列表查询 *切换分类
-			pagefoodlist() {
-				let {
-					// foodName,
-					shipDictId
-				} = {
-					...this.parts
-				};
-				this.$http({
-					url: "/fishery/wechat/food/page-food-list",
-					method: "get",
-					data: {
+			async pagefoodlist() {
+				try {
+					let {
+						// foodName,
+						shipDictId
+					} = {
+						...this.parts
+					};
+					const { getFoodList } = await import("@/static/js/foodMockData.js");
+					const res = await getFoodList({
 						pageNumber: this.pageNumber, //页码
 						pageSize: this.pageSize, //每页个数
 						steamshipId: this.steamshipId, //轮船ID
 						foodName: this.keyword,
-						// shipDictId, //菜品分类ID
-					},
-				}).then((res) => {
-					if (res.code == 200 && res.data) {
+						shipDictId, //菜品分类ID
+					});
+					if (res.code === 200 && res.data) {
 						/*
 							1、shopdata 本地存储原数据和新数据比对，用于赋值数量 否则数量为0
 						*/
@@ -575,7 +568,10 @@
 					} else {
 						this.$showToast("商品列表错误~");
 					}
-				})
+				} catch (error) {
+					console.error("获取菜品列表失败:", error);
+					this.$showToast("获取菜品列表失败");
+				}
 			},
 
 			//数量 加减

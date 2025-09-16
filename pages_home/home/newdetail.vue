@@ -94,21 +94,28 @@
 			// });
 		},
 		methods: {
-			Newsdetail(newsId) {
-				this.$http({
-					url: `/fishery/wechat/news/get-news-by-id/${newsId}`,
-					method: 'get'
-				}).then(res => {
-					var temp = '';
-					temp = res.data.content;
-					const regex = new RegExp('<img', 'gi')
-					let output = temp.replace(regex,
-						`<img style="max-width:100%;height:auto;display:block;margin:10px 0;" mode="aspectFill" `
-					);
-					this.newData.content = output;
-					this.newData.newsName = res.data.newsName;
-					this.newData.videoPath = res.data.videoPath;
-				})
+			async Newsdetail(newsId) {
+				try {
+					const { getNewsDetail } = await import("@/static/js/homeMockData.js");
+					const res = await getNewsDetail(newsId);
+					if (res.code === 200 && res.data) {
+						var temp = '';
+						temp = res.data.newsContent;
+						const regex = new RegExp('<img', 'gi')
+						let output = temp.replace(regex,
+							`<img style="max-width:100%;height:auto;display:block;margin:10px 0;" mode="aspectFill" `
+						);
+						this.newData.content = output;
+						this.newData.newsName = res.data.newsName;
+						this.newData.videoPath = res.data.videoPath;
+						this.newData.imgPath = res.data.imgPath;
+					} else {
+						this.$showToast("获取活动详情失败");
+					}
+				} catch (error) {
+					console.error("获取活动详情失败:", error);
+					this.$showToast("获取活动详情失败");
+				}
 			},
 			goTop() {
 				if (uni.pageScrollTo) {

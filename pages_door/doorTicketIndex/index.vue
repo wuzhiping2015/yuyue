@@ -79,33 +79,38 @@
 		
 		methods: {
 			// 获取我的船只列表
-			getShipList() {
-				this.$http({
-					url: "/fishery/steamship/select-steamship-list",
-					method: "get",
-				}).then((res) => {
-					this.addressColumns = [res.data];
-					this.doorData.steamshipName = res.data[0].name;
-					this.doorData.steamshipId = res.data[0].steamshipId;
-					this.getWharfList();
-				})
+			async getShipList() {
+				try {
+					const { getSteamshipList } = await import("@/static/js/doorMockData.js");
+					const res = await getSteamshipList();
+					if (res.code === 200 && res.data) {
+						this.addressColumns = [res.data];
+						this.doorData.steamshipName = res.data[0].name;
+						this.doorData.steamshipId = res.data[0].steamshipId;
+						this.getWharfList();
+					}
+				} catch (error) {
+					console.error("获取船只列表失败:", error);
+					this.$showToast("获取船只列表失败");
+				}
 			},
 			
 			// 获取码头列表
-			getWharfList() {
-				this.$http({
-					url: "/fishery/wechat/wharf/select-wharf-list",
-					method: "get",
-					data: {
-						steamshipId: this.doorData.steamshipId
-					},
-				}).then((res) => {
-					this.wharfColumns = [res.data];
-					this.doorData.startWharfId = res.data[0].wharfId;
-					this.doorData.startWharfName = res.data[0].wharfName;
-					this.doorData.leaveWharfId = res.data[0].wharfId;
-					this.doorData.leaveWharfName = res.data[0].wharfName;
-				})
+			async getWharfList() {
+				try {
+					const { getWharfList } = await import("@/static/js/doorMockData.js");
+					const res = await getWharfList(this.doorData.steamshipId);
+					if (res.code === 200 && res.data) {
+						this.wharfColumns = [res.data];
+						this.doorData.startWharfId = res.data[0].wharfId;
+						this.doorData.startWharfName = res.data[0].wharfName;
+						this.doorData.leaveWharfId = res.data[0].wharfId;
+						this.doorData.leaveWharfName = res.data[0].wharfName;
+					}
+				} catch (error) {
+					console.error("获取码头列表失败:", error);
+					this.$showToast("获取码头列表失败");
+				}
 			},
 			
 			// 目的地确定

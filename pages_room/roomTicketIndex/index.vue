@@ -133,20 +133,24 @@
 			},
 			
 			// 获取房间列表
-			getRoomList(startDate, endDate) {
-				this.$http({
-					url: "/fishery/wechat/roomTicket/select-room-ticket-list",
-					method: "get",
-					data: {
+			async getRoomList(startDate, endDate) {
+				try {
+					const { getRoomList } = await import("@/static/js/roomMockData.js");
+					const res = await getRoomList({
 						steamshipId: this.steamshipId,
 						startDate: startDate,
 						endDate: endDate,
-					},
-				}).then((res) => {
-					res.data.map((item) => {
-						this.roomList.push(Object.assign({}, item, {quantity: 1}))
 					});
-				})
+					if (res.code === 200 && res.data) {
+						this.roomList = [];
+						res.data.map((item) => {
+							this.roomList.push(Object.assign({}, item, {quantity: 1}))
+						});
+					}
+				} catch (error) {
+					console.error("获取房间列表失败:", error);
+					this.$showToast("获取房间列表失败");
+				}
 			},
 			
 			// 转换图片
@@ -185,20 +189,19 @@
 			},
 			
 			// 预定须知
-			handleNotice() {
-				this.$http({
-					url: "/fishery/wechat/ticketRemind/get-ticket-remind-by-type",
-					method: "get",
-					data: {
-						steamshipId: this.steamshipId,
-						remindType: 1,
-					},
-				}).then((res) => {
-					if (res.code == 200 && res.data) {
+			async handleNotice() {
+				try {
+					const { getRoomBookingNotice } = await import("@/static/js/roomMockData.js");
+					const res = await getRoomBookingNotice(this.steamshipId, 1);
+					if (res.code === 200 && res.data) {
 						this.remindContent = res.data.content.replace(/\<img/gi, '<img style="max-width:100%;height:auto"');
 					}
 					this.showNotice = true;
-				})
+				} catch (error) {
+					console.error("获取预定须知失败:", error);
+					this.$showToast("获取预定须知失败");
+					this.showNotice = true;
+				}
 			},
 		}
 	}
