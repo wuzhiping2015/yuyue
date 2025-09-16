@@ -11,8 +11,10 @@
 		<view class="scroll-box">
 			<u-scroll-list :indicator="menuList.length > 5" indicatorColor="#f3f4f6" indicatorActiveColor="#003980" indicatorStyle="bottom">
 				<view class="scroll-list">
-					<view class="goods-item" v-for="(item, index) in menuList" @click="handleTo(item.url)" :key="index">
-						<image class="image" :src="item.thumb"></image>
+					<view class="goods-item" v-for="(item, index) in menuList" @click="handleTo(item.url)" :key="index" :class="'theme-' + (index % 5)">
+						<view class="icon-container">
+							<image class="image" :src="item.thumb"></image>
+						</view>
 						<text class="text">{{ item.price }}</text>
 					</view>
 				</view>
