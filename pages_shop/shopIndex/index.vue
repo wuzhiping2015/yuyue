@@ -22,7 +22,7 @@
 					<view class="right_com">
 
 						<view v-if="shopList.length==0">
-							<u-empty mode="data" icon="http://cdn.uviewui.com/uview/empty/data.png" text="暂无数据">
+							<u-empty mode="data" icon="/static/images/empty.png" text="暂无数据">
 							</u-empty>
 						</view>
 						<view class="list" v-else v-for="(item ,i) in shopList" :key="i">
@@ -163,27 +163,26 @@
 
 			},
 			//批量根据类型查询分类
-			getshipdictbytypes() {
-				this.$http({
-					url: "/fishery/wechat/shipDict/get-ship-dict-by-types",
-					method: "get",
-					data: {
+			async getshipdictbytypes() {
+				try {
+					const { getGoodsCategories } = await import("@/static/js/shopMockData.js");
+					const res = await getGoodsCategories({
 						dictType: 0,
 						steamshipId: this.steamshipId,
-					},
-				}).then((res) => {
-					if (res.code == 200 && res.data) {
-						if (res.code == 200) {
-							this.listBar = res.data[0];
-							this.listBar.unshift({
-								shipDictId: "",
-								dictLabel: "全部"
-							});
-						}
+					});
+					if (res.code === 200 && res.data) {
+						this.listBar = res.data[0];
+						this.listBar.unshift({
+							shipDictId: "",
+							dictLabel: "全部"
+						});
 					} else {
 						this.$showToast("批量根据类型查询分类~ERROR");
 					}
-				})
+				} catch (error) {
+					console.error("获取商品分类失败:", error);
+					this.$showToast("获取商品分类失败");
+				}
 			},
 			//搜索
 			searchClick() {
@@ -194,28 +193,23 @@
 				this.pageshopList();
 			},
 			//分页获取商品列表 *切换分类
-			pageshopList() {
-				let {
-					// goodsName,
-					shipDictId
-				} = {
-					...this.parts
-				};
-				// if (this.parts.goodsName == '全部') {
-				// 	goodsName = '';
-				// }
-				this.$http({
-					url: "/fishery/wechat/goods/page-goods-list",
-					method: "get",
-					data: {
+			async pageshopList() {
+				try {
+					let {
+						// goodsName,
+						shipDictId
+					} = {
+						...this.parts
+					};
+					const { getGoodsList } = await import("@/static/js/shopMockData.js");
+					const res = await getGoodsList({
 						pageNumber: this.pageNumber, //页码
 						pageSize: this.pageSize, //每页个数
 						steamshipId: this.steamshipId, //轮船ID
 						goodsName: this.keyword,
 						shipDictId, //列ID
-					},
-				}).then((res) => {
-					if (res.code == 200 && res.data) {
+					});
+					if (res.code === 200 && res.data) {
 						var arr1 = this.shopdata; //store原数组
 						var arr2 = res.data.data; //新数组
 						res.data.data.forEach((val) => val.count = 0);
@@ -229,11 +223,13 @@
 							})
 						});
 						this.shopList = res.data.data;
-
 					} else {
 						this.$showToast("分页获取商品列表~ERROR");
 					}
-				})
+				} catch (error) {
+					console.error("获取商品列表失败:", error);
+					this.$showToast("获取商品列表失败");
+				}
 			},
 			//数量 加减
 			countfun(type, data) {

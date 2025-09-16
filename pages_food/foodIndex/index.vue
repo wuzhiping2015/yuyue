@@ -111,7 +111,7 @@
 				//左侧菜单
 				listBaractive: 0,
 				listBar: [],
-				iconUrl: 'http://cdn.uviewui.com/uview/empty/data.png',
+				iconUrl: '/static/images/empty.png',
 				//搜索参数
 				parts: {
 					foodName: "",

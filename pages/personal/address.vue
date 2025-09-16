@@ -1,7 +1,7 @@
 <template>
 	<view class="common-address">
 		<view v-if="!addressList.length">
-			<u-empty mode="data" icon="http://cdn.uviewui.com/uview/empty/data.png" text="暂无数据"></u-empty>
+			<u-empty mode="data" icon="/static/images/empty.png" text="暂无数据"></u-empty>
 		</view>
 		<view class="address-list" v-else>
 			<view class="list-item" v-for="(i, index) in addressList" :key="i.addressId">

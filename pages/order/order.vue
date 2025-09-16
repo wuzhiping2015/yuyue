@@ -54,7 +54,7 @@
 					</view>
 				</scroll-view>
 				<view v-else>
-					<u-empty mode="data" icon="http://cdn.uviewui.com/uview/empty/data.png" text="暂无数据"></u-empty>
+					<u-empty mode="data" icon="/static/images/empty.png" text="暂无数据"></u-empty>
 				</view>
 			</view>
 		</view>

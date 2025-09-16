@@ -1,7 +1,7 @@
 <template>
 	<view class="fish-home-index">
 		<view class="bg-box">
-			<image src="https://img.alicdn.com/imgextra/i3/6000000002819/O1CN01RJ2Vvn1TZwQn6nUJl_!!6000000002819-2-tps-750-1334.png" />
+			<image src="https://img1.baidu.com/it/u=165546284,1404240528&fm=253&fmt=auto&app=138&f=JPEG?w=681&h=500" />
 			<view class="notic-box">
 				<u-notice-bar show-icon="true" @click.stop="noticeDefault($event)" :text="noticelist" direction="column"
 				  color="#FFFFFF" bgColor="#00295C">
