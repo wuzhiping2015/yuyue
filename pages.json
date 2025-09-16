@@ -1,0 +1,472 @@
+{
+	"pages": [{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "宏东号"
+			}
+		},
+		{
+			"path": "pages/customer/customer",
+			"style": {
+				"navigationBarTitleText": "客服"
+			}
+		},
+		{
+			"path": "pages/order/order",
+			"style": {
+				"navigationBarTitleText": "订单"
+			}
+		},
+		{
+			"path": "pages/personal/personal",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "我的"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录"
+			}
+		},
+		{
+			"path": "pages/personal/info",
+			"style": {
+				"navigationBarTitleText": "个人信息"
+			}
+		},
+		{
+			"path": "pages/personal/peers",
+			"style": {
+				"navigationBarTitleText": "常用出行人"
+			}
+		},
+		{
+			"path": "pages/personal/add-peers",
+			"style": {
+				"navigationBarTitleText": "添加出行人"
+			}
+		},
+		{
+			"path": "pages/personal/edit-peers",
+			"style": {
+				"navigationBarTitleText": "编辑出行人"
+			}
+		},
+		{
+			"path": "pages/personal/address",
+			"style": {
+				"navigationBarTitleText": "常用配送地址"
+			}
+		},
+		{
+			"path": "pages/personal/add-address",
+			"style": {
+				"navigationBarTitleText": "添加配送地址"
+			}
+		},
+		{
+			"path": "pages/personal/edit-address",
+			"style": {
+				"navigationBarTitleText": "编辑配送地址"
+			}
+		},
+		{
+			"path": "pages/personal/message",
+			"style": {
+				"navigationBarTitleText": "联系我们",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/personal/exchange-code",
+			"style": {
+				"navigationBarTitleText": "兑换码"
+			}
+		}
+	],
+
+	"subPackages": [{
+			"root": "pages_door",
+			"pages": [{
+					//  首页订票
+					"path": "doorTicketIndex/index",
+					"style": {
+						"navigationBarTitleText": "信息填写"
+					}
+				},
+				{
+					//  首页订票 - 预定
+					"path": "doorTicketIndex/reserve",
+					"style": {
+						"navigationBarTitleText": "预定"
+					}
+				},
+				{
+					//  首页订票 - 订单信息填写
+					"path": "doorTicketIndex/orderFill",
+					"style": {
+						"navigationBarTitleText": "订单信息填写"
+					}
+				},
+				{
+					//  首页订票 - 人员信息填写
+					"path": "doorTicketIndex/personFill",
+					"style": {
+						"navigationBarTitleText": "人员信息填写"
+					}
+				},
+				{
+					//  首页订票 - 生成订单信息
+					"path": "doorTicketIndex/orderInfo",
+					"style": {
+						"navigationBarTitleText": "订单信息"
+					}
+				},
+				{
+					// 订单 - 订单详情
+					"path": "doorTicketOrder/detail",
+					"style": {
+						"navigationBarTitleText": "订单详情"
+					}
+				},
+				{
+					// 订单 - 订单待支付
+					"path": "doorTicketOrder/doorWaitPay",
+					"style": {
+						"navigationBarTitleText": "订单待支付"
+					}
+				},
+				{
+					// 订单 - 退票填写
+					"path": "doorTicketOrder/returnTicket",
+					"style": {
+						"navigationBarTitleText": "退票填写"
+					}
+				},
+				{
+					// 订单 - 改签填写
+					"path": "doorTicketOrder/changeTicket",
+					"style": {
+						"navigationBarTitleText": "改签填写"
+					}
+				},
+				{
+					// 订单 - 改签票选择
+					"path": "doorTicketOrder/changeTicketSelect",
+					"style": {
+						"navigationBarTitleText": "改签票选择"
+					}
+				},
+				{
+					// 订单 - 改签订单信息填写
+					"path": "doorTicketOrder/orderFill",
+					"style": {
+						"navigationBarTitleText": "订单信息填写"
+					}
+				},
+				{
+					// 订单 - 改签人员选择
+					"path": "doorTicketOrder/changeTicketPerson",
+					"style": {
+						"navigationBarTitleText": "改签人员选择"
+					}
+				},
+				{
+					// 订单 - 离船时间调整
+					"path": "doorTicketOrder/changeLeaveTime",
+					"style": {
+						"navigationBarTitleText": "离船时间调整"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages_room",
+			"pages": [{
+					//  首页订房
+					"path": "roomTicketIndex/index",
+					"style": {
+						"navigationBarTitleText": "订房"
+					}
+				},
+				{
+					//  首页订房 - 订单信息填写
+					"path": "roomTicketIndex/orderFill",
+					"style": {
+						"navigationBarTitleText": "订单信息填写"
+					}
+				},
+				{
+					//  首页订房 - 人员信息填写
+					"path": "roomTicketIndex/personFill",
+					"style": {
+						"navigationBarTitleText": "人员信息填写"
+					}
+				},
+				{
+					//  首页订房 - 生成订单信息
+					"path": "roomTicketIndex/orderInfo",
+					"style": {
+						"navigationBarTitleText": "订单信息"
+					}
+				},
+				{
+					//  房票订单 - 订单详情
+					"path": "roomTicketOrder/detail",
+					"style": {
+						"navigationBarTitleText": "订单详情"
+					}
+				},
+				{
+					//  房票订单 - 订单待支付
+					"path": "roomTicketOrder/roomWaitPay",
+					"style": {
+						"navigationBarTitleText": "订单待支付"
+					}
+				},
+				{
+					//  房票订单 - 退房填写
+					"path": "roomTicketOrder/returnRoom",
+					"style": {
+						"navigationBarTitleText": "退房填写"
+					}
+				},
+				{
+					//  房票订单 - 改签填写
+					"path": "roomTicketOrder/changeRoom",
+					"style": {
+						"navigationBarTitleText": "改签填写"
+					}
+				},
+				{
+					//  房票订单 - 改签房间选择
+					"path": "roomTicketOrder/changeRoomSelect",
+					"style": {
+						"navigationBarTitleText": "改签房间选择"
+					}
+				},
+				{
+					//  房票订单 - 订单信息填写
+					"path": "roomTicketOrder/orderFill",
+					"style": {
+						"navigationBarTitleText": "订单信息填写"
+					}
+				},
+				{
+					//  房票订单 - 改签人员选择
+					"path": "roomTicketOrder/changeRoomPerson",
+					"style": {
+						"navigationBarTitleText": "改签人员选择"
+					}
+				},
+				{
+					//  房票订单 - 入住人员调整
+					"path": "roomTicketOrder/changeCheckInPerson",
+					"style": {
+						"navigationBarTitleText": "入住人员调整"
+					}
+				},
+				{
+					//  房票订单 - 离船时间调整
+					"path": "roomTicketOrder/changeLeaveTime",
+					"style": {
+						"navigationBarTitleText": "离船时间调整"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages_food",
+			"pages": [{
+					//  首页菜单
+					"path": "foodIndex/index",
+					"style": {
+						"navigationBarTitleText": "菜单"
+					}
+				},
+				{
+					//  菜单-确认订单
+					"path": "foodIndex/foodorder",
+					"style": {
+						"navigationBarTitleText": "确认订单"
+					}
+				},
+				{
+					//菜单订单
+					"path": "foodIndex/orderInfo",
+					"style": {
+						"navigationBarTitleText": "订单信息"
+					}
+				},
+				//菜单订单详情
+				{
+					"path": "foodOrder/detail",
+					"style": {
+						"navigationBarTitleText": "订单详情"
+					}
+				}
+				// ,
+				// //菜单订单 - 去支付
+				// {
+				// 	"path": "foodOrder/foodWaitPay",
+				// 	"style": {
+				// 		"navigationBarTitleText": "订单待支付"
+				// 	}
+				// }
+			]
+		},
+		{
+			//渔货
+			"root": "pages_shop",
+			"pages": [{
+					"path": "shopIndex/index",
+					"style": {
+						"navigationBarTitleText": "渔货"
+					}
+				},
+				{
+					"path": "shopIndex/shoporder",
+					"style": {
+						"navigationBarTitleText": "确认订单"
+					}
+				},
+				{
+					//生成购物订单
+					"path": "shopIndex/orderInfo",
+					"style": {
+						"navigationBarTitleText": "订单信息"
+					}
+				},
+				//购物订单--订单详情
+				{
+					"path": "shopOrder/detail",
+					"style": {
+						"navigationBarTitleText": "订单详情"
+					}
+				},
+				//购物订单 - 去支付
+				{
+					"path": "shopOrder/shopWaitPay",
+					"style": {
+						"navigationBarTitleText": "订单待支付"
+					}
+				}
+			]
+		},
+
+		//饮品
+		{
+			"root": "pages_drink",
+			"pages": [{
+					"path": "drink/index",
+					"style": {
+						"navigationBarTitleText": "饮品"
+					}
+				},
+				{
+					"path": "drink/order",
+					"style": {
+						"navigationBarTitleText": "确认订单"
+					}
+				},
+				{
+					//生成饮品订单
+					"path": "drink/orderInfo",
+					"style": {
+						"navigationBarTitleText": "订单信息"
+					}
+				},
+				//饮品订单详情
+				{
+					"path": "order/detail",
+					"style": {
+						"navigationBarTitleText": "订单详情"
+					}
+				},
+				//饮品去支付
+				{
+					"path": "order/shopWaitPay",
+					"style": {
+						"navigationBarTitleText": "订单待支付"
+					}
+				}
+			]
+		},
+
+
+		{
+			"root": "pages_home",
+			"pages": [
+				//最新活动
+				{
+					"path": "home/newslist",
+					"style": {
+						"navigationBarTitleText": "最新活动"
+					}
+				},
+				//活动详情
+				{
+					"path": "home/newdetail",
+					"style": {
+						"navigationBarTitleText": "活动详情"
+					}
+				},
+				//通告详情
+				{
+					"path": "home/annunciate",
+					"style": {
+						"navigationBarTitleText": "通告详情"
+					}
+				}
+			]
+		}
+	],
+
+	"tabBar": {
+		"color": "#868D9F",
+		"selectedColor": "#456686",
+		"backgroundColor": "#FFF",
+		"borderStyle": "black",
+		"iconWidth": "16px",
+		"fontSize": "14px",
+		"spacing": "6px",
+		"list": [{
+				"text": "首页",
+				"pagePath": "pages/index/index",
+				"iconPath": "./static/images/new/tabbar/1-1.png",
+				"selectedIconPath": "./static/images/new/tabbar/1-2.png"
+			},
+			{
+				"text": "客服",
+				"pagePath": "pages/customer/customer",
+				"iconPath": "./static/images/new/tabbar/2-1.png",
+				"selectedIconPath": "./static/images/new/tabbar/2-2.png"
+			},
+			{
+				"text": "订单",
+				"pagePath": "pages/order/order",
+				"iconPath": "./static/images/new/tabbar/3-1.png",
+				"selectedIconPath": "./static/images/new/tabbar/3-2.png"
+			},
+			{
+				"text": "我的",
+				"pagePath": "pages/personal/personal",
+				"iconPath": "./static/images/new/tabbar/4-1.png",
+				"selectedIconPath": "./static/images/new/tabbar/4-2.png"
+			}
+		]
+	},
+
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "渔业客户端小程序",
+		"navigationBarBackgroundColor": "#FFFFFF",
+		"backgroundColor": "#F3F4F6"
+	},
+
+	"easycom": {
+		"^u-(.*)": "uview-ui/components/u-$1/u-$1.vue"
+	}
+}

@@ -1,0 +1,253 @@
+
+.check-in {
+	background: #FFFFFF;
+	border-radius: 10rpx;
+	padding: 0 24rpx;
+	margin-bottom: 24rpx;
+	.room-detail {
+		height: 88rpx;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-family: PingFangSC-Medium, PingFang SC;
+		border-bottom: 1rpx solid #EEEEEE;
+		& text:nth-child(1) {
+			font-size: 30rpx;
+			font-weight: bold;
+			color: #000F1C;
+		}
+		& text:nth-child(2) {
+			font-size: 24rpx;
+			font-weight: 400;
+			color: #000000;
+		}
+	}
+	.date-box {
+		min-height: 275rpx;
+		padding: 24rpx 0;
+		border-bottom: 1rpx solid #EEEEEE;
+		font-weight: 400;
+		font-family: PingFangSC-Regular, PingFang SC;
+		.date {
+			height: 40rpx;
+			font-size: 28rpx;
+			color: #191919;
+			line-height: 40rpx;
+		}
+		.desc {
+			margin-top: 12rpx;
+			margin-bottom: 24rpx;
+			font-size: 24rpx;
+			color: #999999;
+			line-height: 30rpx;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+		}
+		.price-box {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 28rpx;
+			& text:nth-child(1) {
+				font-size: 28rpx;
+				color: #666666;
+			}
+			& text:nth-child(2) {
+				font-size: 28rpx;
+				color: #333333;
+			}
+		}
+		.room-box {
+			display: flex;
+			justify-content: space-between;
+			& text:nth-child(1) {
+				font-size: 28rpx;
+				color: #666666;
+			}
+			.btn {
+				display: flex;
+				align-items: center;
+				image {
+					width: 44rpx;
+					height: 44rpx;
+				}
+				.num {
+					font-size: 26rpx;
+					font-family: AlibabaPuHuiTiM;
+					font-weight: bold;
+					color: #000F1C;
+					margin: 0 24rpx;
+				}
+			}
+		}
+	}
+	.total-money {
+		height: 90rpx;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-family: PingFangSC-Regular, PingFang SC;
+		font-weight: 400;
+		.notice {
+			display: flex;
+			align-items: center;
+			font-size: 24rpx;
+			color: #000000;
+			image {
+				width: 22rpx;
+				height: 22rpx;
+				margin-left: 10rpx;
+			}
+		}
+		.total {
+			& text:nth-child(1) {
+				font-size: 30rpx;
+				color: #333333;
+			}
+			& text:nth-child(2) {
+				font-weight: bold;
+			}
+		}
+	}
+}
+.ticket-info {
+	background: #FFFFFF;
+	border-radius: 10rpx;
+	padding: 24rpx;
+	font-family: PingFangSC-Medium, PingFang SC;
+	font-weight: 400;
+	margin-bottom: 120rpx;
+	.title {
+		font-size: 32rpx;
+		font-weight: bold;
+		color: #000F1C;
+		line-height: 32rpx;
+	}
+	.ship {
+		min-height: 88rpx;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-bottom: 1rpx solid #EEEEEE;
+		margin: 18rpx 0;
+		.left {
+			width: 84px;
+			font-size: 30rpx;
+			color: #666666;
+		}
+		.right {
+			width: 450rpx;
+			display: flex;
+			.value-text {
+				width: 100%;
+				color: #303133;
+				font-size: 32rpx;
+				text-align: end;
+			}
+		}
+	}
+	.bath {
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		margin-bottom: 14rpx;
+		text {
+			font-size: 24rpx;
+			color: #999999;
+		}
+	}
+	.ticket-box {
+		border-radius: 10rpx;
+		background: #f7f8f9;
+		padding: 1rpx 30rpx 0 30rpx;
+		.pople-box {
+			min-height: 270rpx;
+			.left {
+				margin-top: 36rpx;
+				font-size: 28rpx;
+				font-family: PingFangSC-Medium, PingFang SC;
+				font-weight: bold;
+				color: #000000;
+				line-height: 40rpx;
+			}
+			.right {
+				height: 230rpx;
+				.item {
+					min-height: 114rpx;
+					display: flex;
+					justify-content: space-between;
+					align-items: center;
+					border-bottom: 1rpx solid #EEEEEE;
+					.label {
+						font-size: 28rpx;
+						color: #000000;
+					}
+					.btn {
+						display: flex;
+						align-items: center;
+						image {
+							width: 44rpx;
+							height: 44rpx;
+						}
+						.num {
+							font-size: 26rpx;
+							font-family: AlibabaPuHuiTiM;
+							font-weight: bold;
+							color: #000F1C;
+							margin: 0 24rpx;
+						}
+					}
+					.select {
+						display: flex;
+						width: calc(100% - 135rpx);
+						.plac-text {
+							color: #c0c4cc;
+							font-size: 32rpx;
+							text-align: end;
+						}
+						.value-text {
+							width: 100%;
+							color: #303133;
+							font-size: 32rpx;
+							text-align: end;
+						}
+					}
+					.select-time {
+						width: calc(100% - 310rpx);
+					}
+				}
+			}
+		}
+		.tabs-box {
+			height: 64rpx;
+			display: flex;
+			justify-content: space-around;
+			align-items: center;
+			background: #FFFFFF;
+			margin: 30rpx 0;
+			border-radius: 10rpx;
+			padding: 0 14rpx;
+			.tabs {
+				display: inline-block;
+				width: 130rpx;
+				text-align: center;
+				font-size: 30rpx;
+				font-weight: 400;
+				color: #003980;
+				position: relative;
+				line-height: 60rpx;
+				&.line::after{
+					position: absolute;
+					left: 15rpx;
+					bottom: 0rpx;
+					content: '';
+					width: 95rpx;
+					height: 4rpx;
+					background: #003980;
+				}
+			}
+		}
+	}
+}
